@@ -1,0 +1,29 @@
+# Fichier robots.txt pour Ma Boutique E-commerce
+# Dernière mise à jour : 18/07/2025
+
+User-agent: *
+Allow: /
+
+# Fichiers à ne pas indexer
+Disallow: /css/
+Disallow: /js/
+Disallow: /images/
+Disallow: /admin/
+Disallow: /includes/
+Disallow: /config/
+
+# Pages à ne pas indexer
+Disallow: /panier
+Disallow: /paiement
+Disallow: /mon-compte
+Disallow: /recherche
+
+# Sitemap
+Sitemap: https://www.maboutique.com/sitemap.xml
+
+# Paramètres d'exploration
+Crawl-delay: 10
+
+# Sitemaps supplémentaires
+# Sitemap: https://www.maboutique.com/sitemap-products.xml
+# Sitemap: https://www.maboutique.com/sitemap-categories.xml

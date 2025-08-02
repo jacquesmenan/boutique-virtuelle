@@ -1,0 +1,39 @@
+doctype html
+html(lang='fr')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1.0')
+    title= subject
+    style
+      | body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; }
+      | .header { text-align: center; padding: 20px 0; background-color: #7f8c8d; color: white; }
+      | .content { padding: 20px; background-color: #f9f9f9; border-radius: 5px; margin: 20px 0; }
+      | .button { display: inline-block; padding: 10px 20px; background-color: #7f8c8d; color: white; text-decoration: none; border-radius: 5px; margin: 20px 0; }
+      | .footer { text-align: center; font-size: 12px; color: #777; margin-top: 30px; }
+      | .info-box { background-color: #e7f5fe; border-left: 4px solid #2196F3; padding: 12px; margin: 15px 0; }
+  body
+    .header
+      h1 Votre compte a été supprimé
+    .content
+      p Bonjour #{firstName}, 
+      p Nous confirmons que votre compte E-commerce Pro a été supprimé avec succès de nos bases de données, conformément à votre demande.
+      
+      .info-box
+        p Si vous n'êtes pas à l'origine de cette suppression, veuillez nous contacter immédiatement à l'adresse #{config.email.from} pour signaler ce problème.
+      
+      p Voici un résumé des données supprimées :
+      ul
+        li Votre compte utilisateur
+        li Votre historique de commandes
+        li Vos adresses enregistrées
+        li Vos préférences de compte
+      
+      p Si vous souhaitez recréer un compte à l'avenir, vous pourrez vous réinscrire à tout moment.
+      
+      p Nous sommes désolés de vous voir partir et nous espérons vous revoir bientôt sur E-commerce Pro.
+      
+      p Cordialement,
+      p L'équipe E-commerce Pro
+    .footer
+      p © #{new Date().getFullYear()} E-commerce Pro. Tous droits réservés.
+      p Cet email a été envoyé à #{to}

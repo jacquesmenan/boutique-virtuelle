@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails du produit - Reine Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/product-detail.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Barre de recherche -->
+    <div class="search-bar">
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Rechercher des produits...">
+            <i class="fas fa-search"></i>
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <!-- En-tête -->
+    <header>
+        <div class="logo">
+            <h1>Ma Boutique</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="index.html#products">Produits</a></li>
+                <li><a href="index.html#about">À propos</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="product-detail">
+        <div class="product-container">
+            <!-- Galerie d'images -->
+            <div class="product-gallery">
+                <div class="main-image">
+                    <img id="main-product-image" src="" alt="">
+                </div>
+                <div class="thumbnail-images">
+                    <!-- Les miniatures seront ajoutées dynamiquement -->
+                </div>
+            </div>
+
+            <!-- Informations du produit -->
+            <div class="product-info">
+                <h1 id="product-title"></h1>
+                <div class="product-rating">
+                    <div class="stars">
+                        <!-- Les étoiles seront ajoutées dynamiquement -->
+                    </div>
+                    <span id="product-rating-count"></span>
+                </div>
+                <div class="product-price">
+                    <span id="product-price"></span>
+                </div>
+                <div class="product-description">
+                    <h3>Description</h3>
+                    <p id="product-description"></p>
+                </div>
+                <div class="product-actions">
+                    <div class="quantity-selector">
+                        <button class="quantity-btn minus">-</button>
+                        <input type="number" id="quantity" value="1" min="1">
+                        <button class="quantity-btn plus">+</button>
+                    </div>
+                    <button class="add-to-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        Ajouter au panier
+                    </button>
+                    <button class="add-to-wishlist">
+                        <i class="fas fa-heart"></i>
+                        Ajouter à la liste de souhaits
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section des commentaires -->
+        <section class="comments-section">
+            <h2>Commentaires</h2>
+            <div class="comment-form">
+                <div class="rating-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <textarea id="comment-text" placeholder="Écrivez votre commentaire ici..." rows="4"></textarea>
+                <button class="submit-comment">Publier</button>
+            </div>
+            <div class="comments-list" id="comments-list">
+                <!-- Les commentaires seront ajoutés dynamiquement -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>À propos</h3>
+                <p>Votre boutique en ligne préférée pour des produits de qualité.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Liens rapides</h3>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="index.html#products">Produits</a></li>
+                    <li><a href="index.html#about">À propos</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: contact@maboutique.com</p>
+                <p>Tél: +225 01 50 21 52 02</p>
+                <p>Tél: +225 05 56 21 37 59</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Ma Boutique. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="js/product-detail.js"></script>
+</body>
+</html>

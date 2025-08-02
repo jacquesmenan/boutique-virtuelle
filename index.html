@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4a90e2">
+    <meta name="description" content="Boutique en ligne de produits électroniques, vêtements et livres">
+    <meta name="keywords" content="e-commerce, boutique en ligne, achats en ligne, produits électroniques, vêtements, livres">
+    <meta name="author" content="ReineShop">
+    
+    <!-- Balises PWA -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="ReineShop">
+    <meta name="apple-mobile-web-app-title" content="ReineShop">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="msapplication-starturl" content="/">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-TileColor" content="#4a90e2">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/images/icon-192x192.png">
+    <link rel="apple-touch-icon" href="/images/icon-192x192.png">
+    <link rel="manifest" href="/manifest.json">
+    
+    <title>ReineShop - Votre boutique en ligne</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Barre de recherche -->
+    <div class="search-bar">
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Rechercher des produits...">
+            <i class="fas fa-search"></i>
+            <div class="search-results" id="search-results"></div>
+        </div>
+        <!-- Icône du panier -->
+        <div class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+        </div>
+    </div>
+
+    <!-- En-tête -->
+    <header>
+        <div class="logo">
+            <a href="/">
+                <img src="/images/logo.png" alt="ReineShop" class="logo-img">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Accueil</a></li>
+                <li><a href="#products">Produits</a></li>
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <div id="auth-buttons">
+                <button class="auth-btn">Connexion</button>
+                <button class="auth-btn auth-btn-primary">Inscription</button>
+            </div>
+            <div id="user-menu" style="display: none;">
+                <span class="user-greeting">Bonjour, <span id="user-name"></span></span>
+                <button class="logout-btn">Déconnexion</button>
+            </div>
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Bienvenue sur ReineShop</h2>
+            <p>Découvrez nos produits exclusifs à des prix imbattables</p>
+            <a href="#products" class="cta-button">Voir les produits</a>
+        </div>
+        <div class="hero-image">
+            <img src="images/les-films-des-stars-d-internet-ont-ete-achetes.jpg" alt="Produits phares de ReineShop" class="hero-img">
+        </div>
+    </section>
+
+    <!-- Section Produits -->
+    <section id="products" class="products">
+        <h2>Nos Produits</h2>
+        <div class="filters">
+            <button class="filter-btn active" data-category="all">Tous</button>
+            <button class="filter-btn" data-category="electronics">Électronique</button>
+            <button class="filter-btn" data-category="clothing">Vêtements</button>
+            <button class="filter-btn" data-category="books">Livres</button>
+        </div>
+        <div class="product-grid" id="product-grid">
+            <!-- Les produits seront chargés dynamiquement ici -->
+        </div>
+    </section>
+
+    <!-- Panier -->
+    <div class="cart-overlay">
+        <div class="cart">
+            <div class="cart-header">
+                <h3>Votre Panier</h3>
+                <button class="close-cart">&times;</button>
+            </div>
+            <div class="cart-content">
+                <p class="empty-cart">Votre panier est vide</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <strong>Total:</strong>
+                    <span class="total-amount">0 FCFA</span>
+                </div>
+                <button class="checkout-btn">Passer la commande</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pied de page -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>À propos de ReineShop</h3>
+                <p>Votre boutique en ligne préférée pour des produits de qualité.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Liens rapides</h3>
+                <ul>
+                    <li><a href="#">Accueil</a></li>
+                    <li><a href="#products">Produits</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: contact@reineshop.com</p>
+                <p>Tél: +225 01 51 21 52 02</p>
+                <p>Tél: +225 05 56 21 37 59</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ReineShop. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Modales -->
+    <!-- Modale d'authentification -->
+    <!-- Modale d'authentification -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content auth-modal">
+            <span class="close">&times;</span>
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Connexion</button>
+                <button class="tab-btn" data-tab="register">Inscription</button>
+            </div>
+            
+            <!-- Formulaire de connexion -->
+            <div id="login" class="tab-content active">
+                <form class="auth-form" id="login-form">
+                    <h3>Connexion</h3>
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Mot de passe</label>
+                        <input type="password" id="login-password" required>
+                        <div class="error-message" id="login-error"></div>
+                    </div>
+                    <button type="submit" class="btn login-btn">Se connecter</button>
+                </form>
+            </div>
+            
+            <!-- Formulaire d'inscription -->
+
+            <div id="register" class="tab-content">
+                <form class="auth-form" id="register-form">
+                    <h3>Créer un compte</h3>
+                    <div class="form-group">
+                        <label for="register-name">Nom complet</label>
+                        <input type="text" id="register-name" required>
+                        <div class="error-message" id="name-error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required>
+                        <div class="error-message" id="email-error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Mot de passe (min. 6 caractères)</label>
+                        <input type="password" id="register-password" minlength="6" required>
+                        <div class="error-message" id="password-error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm-password">Confirmer le mot de passe</label>
+                        <input type="password" id="register-confirm-password" minlength="6" required>
+                        <div class="error-message" id="confirm-password-error"></div>
+                    </div>
+                    <button type="submit" class="btn register-btn">S'inscrire</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div class="notifications"></div>
+
+    <!-- Panier latéral -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Votre Panier</h3>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Les articles du panier seront ajoutés ici dynamiquement -->
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Votre panier est vide</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total :</span>
+                <span class="total-amount">0.00 €</span>
+            </div>
+            <button class="checkout-btn">Valider la commande</button>
+        </div>
+    </div>
+
+    <!-- Loader -->
+    <div class="loader" id="page-loader">
+        <div class="loader-spinner">
+            <div class="loader-spinner-circle"></div>
+            <div class="loader-spinner-text">Chargement...</div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/pwa.js"></script>
+    <script src="js/header.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>

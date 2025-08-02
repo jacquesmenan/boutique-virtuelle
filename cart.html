@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panier - Reine Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Barre de recherche -->
+    <div class="search-bar">
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Rechercher des produits...">
+            <i class="fas fa-search"></i>
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <!-- En-tête -->
+    <header>
+        <div class="logo">
+            <h1><a href="index.html">Reine Shop</a></h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="index.html#products">Produits</a></li>
+                <li><a href="index.html#about">À propos</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="cart-container">
+        <h1>Votre Panier</h1>
+        
+        <div class="cart-content">
+            <!-- Liste des articles -->
+            <div class="cart-items" id="cart-items">
+                <!-- Les articles seront chargés dynamiquement ici -->
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>Votre panier est vide</p>
+                    <a href="index.html" class="btn continue-shopping">Continuer vos achats</a>
+                </div>
+            </div>
+            
+            <!-- Récapitulatif de la commande -->
+            <aside class="cart-summary">
+                <h2>Récapitulatif</h2>
+                <div class="summary-details">
+                    <div class="summary-row">
+                        <span>Sous-total</span>
+                        <span id="subtotal">0 FCFA</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Livraison</span>
+                        <span id="shipping">-</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="total">0 FCFA</span>
+                    </div>
+                    <div class="coupon-code">
+                        <input type="text" id="coupon" placeholder="Code promo">
+                        <button id="apply-coupon">Appliquer</button>
+                    </div>
+                    <button id="checkout-btn" class="checkout-btn" disabled>Procéder au paiement</button>
+                    <p class="secure-payment">
+                        <i class="fas fa-lock"></i>
+                        Paiement sécurisé
+                    </p>
+                </div>
+            </aside>
+        </div>
+        
+        <!-- Produits recommandés -->
+        <section class="recommended-products">
+            <h2>Vous pourriez aussi aimer</h2>
+            <div class="recommended-grid" id="recommended-products">
+                <!-- Les produits recommandés seront chargés dynamiquement ici -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>À propos</h3>
+                <p>Votre boutique en ligne préférée pour des produits de qualité.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Liens rapides</h3>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="index.html#products">Produits</a></li>
+                    <li><a href="index.html#about">À propos</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: contact@maboutique.com</p>
+                <p>Tél: +225 01 50 21 52 02</p>
+                <p>Tél: +225 05 56 21 37 59</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Ma Boutique. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/cart.js"></script>
+</body>
+</html>

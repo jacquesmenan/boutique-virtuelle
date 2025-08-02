@@ -1,0 +1,66 @@
+doctype html
+html(lang='fr')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1.0')
+    title= subject
+    style
+      | body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; }
+      | .header { text-align: center; padding: 20px 0; background-color: #27ae60; color: white; }
+      | .content { padding: 20px; background-color: #f9f9f9; border-radius: 5px; margin: 20px 0; }
+      | .button { display: inline-block; padding: 10px 20px; background-color: #27ae60; color: white; text-decoration: none; border-radius: 5px; margin: 20px 0; }
+      | .footer { text-align: center; font-size: 12px; color: #777; margin-top: 30px; }
+      | .order-details { width: 100%; border-collapse: collapse; margin: 20px 0; }
+      | .order-details th { background-color: #f2f2f2; text-align: left; padding: 12px; }
+      | .order-details td { padding: 12px; border-bottom: 1px solid #ddd; }
+      | .order-total { font-weight: bold; font-size: 1.1em; text-align: right; }
+  body
+    .header
+      h1 Confirmation de votre commande ##{order.orderNumber}
+    .content
+      p Bonjour #{firstName}, 
+      p Merci pour votre commande ! Nous vous confirmons que nous avons bien reçu votre commande ##{order.orderNumber} du #{new Date(order.createdAt).toLocaleDateString('fr-FR')}.
+      
+      h2(style='margin-top: 30px;') Détails de la commande
+      table.order-details
+        thead
+          tr
+            th Produit
+            th Quantité
+            th Prix unitaire
+            th Total
+        tbody
+          each item in order.items
+            tr
+              td #{item.name}
+              td #{item.quantity}
+              td #{item.price.toFixed(2)} €
+              td #{(item.price * item.quantity).toFixed(2)} €
+        tfoot
+          tr
+            td(colspan='3' style='text-align: right;') Sous-total :
+            td #{order.subtotal.toFixed(2)} €
+          tr
+            td(colspan='3' style='text-align: right;') Livraison :
+            td #{order.shippingCost.toFixed(2)} €
+          tr.order-total
+            td(colspan='3' style='text-align: right;') Total TTC :
+            td #{order.total.toFixed(2)} €
+      
+      h2(style='margin-top: 30px;') Adresse de livraison
+      p #{order.shippingAddress.name}
+      p #{order.shippingAddress.street}
+      p #{order.shippingAddress.postalCode} #{order.shippingAddress.city}
+      p #{order.shippingAddress.country}
+      
+      p(style='margin-top: 30px;') Vous pouvez suivre l'état de votre commande en cliquant sur le bouton ci-dessous :
+      p(style='text-align: center;')
+        a.button(href=url) Suivre ma commande
+      
+      p Si vous avez des questions concernant votre commande, n'hésitez pas à répondre à cet email ou à nous contacter via notre formulaire de contact.
+      
+      p Cordialement,
+      p L'équipe E-commerce Pro
+    .footer
+      p © #{new Date().getFullYear()} E-commerce Pro. Tous droits réservés.
+      p Cet email a été envoyé à #{to}
